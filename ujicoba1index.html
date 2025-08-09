@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>APLIKASI PEMBELAJARAN ASMIN MAULANA</title>
+<style>
+  /* Reset dan gaya dasar */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    margin: 0; padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  h1, h2, h3 {
+    margin: 0.5rem 0;
+    color: #2c3e50;
+  }
+  button {
+    cursor: pointer;
+    background-color: #3498db;
+    border: none;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    margin: 0.2rem 0.3rem 0.5rem 0;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: #2980b9;
+  }
+  input[type="text"], input[type="password"], input[type="number"], select, textarea {
+    padding: 0.3rem 0.5rem;
+    margin: 0.2rem 0 0.5rem 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    font-size: 1rem;
+  }
+  label {
+    font-weight: 600;
+  }
+  .container {
+    max-width: 980px;
+    margin: auto;
+    padding: 1rem 1rem 3rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgb(0 0 0 / 0.1);
+  }
+  .hidden {
+    display: none !important;
+  }
+  nav {
+    background-color: #2c3e50;
+    color: white;
+    padding: 0.8rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 8px 8px 0 0;
+  }
+  nav h1 {
+    font-size: 1.4rem;
+  }
+  nav button {
+    background-color: #e74c3c;
+  }
+  .flex-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .flex-col {
+    display: flex;
+    flex-direction: column;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.4rem 0.6rem;
+    text-align: left;
+  }
+  th {
+    background-color: #3498db;
+    color: white;
+  }
+  .foto-profil {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #3498db;
+  }
+  .form-group {
+    margin-bottom: 1rem;
+  }
+  .scrollable-table {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  input[type="file"] {
+    padding: 0;
+  }
+  .btn-small {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.9rem;
+  }
+  .warning {
+    color: #e74c3c;
+    font-weight: 600;
+  }
+  .info {
+    color: #3498db;
+    font-weight: 600;
+  }
+  .success {
+    color: #27ae60;
+    font-weight: 600;
+  }
+  /* Responsive */
+  @media (max-width: 600px) {
+    nav h1 {
+      font-size: 1.1rem;
+    }
+    button {
+      font-size: 0.9rem;
+      padding: 0.4rem 0.7rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Halaman Login -->
+<div id="login-page" class="container">
+  <h1>APLIKASI PEMBELAJARAN ASMIN MAULANA</h1>
+  <div class="form-group">
+    <label for="login-username">Username:</label>
+    <input type="text" id="login-username" placeholder="Masukkan username" />
+  </div>
+  <div class="form-group">
+    <label for="login-password">Password:</label>
+    <input type="password" id="login-password" placeholder="Masukkan password" />
+  </div>
+  <button id="btn-login">Masuk</button>
+  <p id="login-error" class="warning"></p>
+</div>
+
+<!-- Dashboard Admin -->
+<div id="admin-dashboard" class="container hidden">
+  <nav>
+    <h1>Dashboard Admin - Asmin Maulana</h1>
+    <button id="admin-logout">Keluar</button>
+  </nav>
+  
+  <!-- Profil -->
+  <section>
+    <h2>Profil Admin</h2>
+    <img id="admin-photo-preview" class="foto-profil" src="" alt="Foto Profil Admin" />
+    <input type="file" id="admin-photo-input" accept="image/*" />
+    <br />
+    <button id="admin-photo-save">Simpan Foto Profil</button>
+    <p id="admin-photo-msg" class="info"></p>
+  </section>
+  
+  <hr />
+  
+  <!-- Database Siswa -->
+  <section>
+    <h2>Database Siswa</h2>
+    <div class="form-group">
+      <label>Nama:</label>
+      <input type="text" id="siswa-nama" placeholder="Nama siswa" />
+      <label>Username:</label>
+      <input type="text" id="siswa-username" placeholder="Username siswa" />
+      <label>Kelas:</label>
+      <input type="text" id="siswa-kelas" placeholder="Kelas siswa" />
+      <label>Password:</label>
+      <input type="password" id="siswa-password" placeholder="Password siswa" />
+      <button id="siswa-add">Tambah Data</button>
+    </div>
+    <div class="scrollable-table">
+      <table id="table-siswa">
+        <thead>
+          <tr>
+            <th>Nama</th><th>Username</th><th>Kelas</th><th>Password</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  
+  <hr />
+  
+  <!-- Penugasan -->
+  <section>
+    <h2>Penugasan (maks 10 tugas)</h2>
+    <div class="form-group">
+      <input type="text" id="penugasan-nama" placeholder="Nama Penugasan" />
+      <button id="penugasan-add">Tambah Penugasan</button>
+    </div>
+    <div class="scrollable-table">
+      <table id="table-penugasan">
+        <thead><tr><th>No</th><th>Nama Penugasan</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  
+  <hr />
+  
+  <!-- Pengecekan Penilaian Penugasan -->
+  <section>
+    <h2>Pengecekan Nilai Penugasan Siswa</h2>
+    <div class="scrollable-table" style="max-height: 350px;">
+      <table id="table-penugasan-nilai">
+        <thead>
+          <tr><th>Nama Siswa</th><th>Kelas</th><th>Nama Tugas</th><th>Nilai</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  
+  <hr />
+  
+  <!-- Ulangan Harian -->
+  <section>
+    <h2>Ulangan Harian (maks 50 soal pilihan ganda)</h2>
+    <button id="tambah-soal-btn">Tambah Soal</button>
+    <button id="hapus-soal-btn">Hapus Soal Terakhir</button>
+    <button id="simpan-soal-btn">Simpan Soal</button>
+    
+    <div class="scrollable-table" style="max-height: 350px; margin-top:0.5rem;">
+      <table id="table-ulangan-soal">
+        <thead>
+          <tr>
+            <th>No</th><th>Soal</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>Jawaban</th><th>Skor</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  
+  <hr />
+  
+  <!-- Nilai Penugasan & Ulangan -->
+  <section>
+    <h2>Nilai Penugasan dan Ulangan Harian Siswa</h2>
+    <button id="hitung-nilai-btn">Hitung Nilai</button>
+    <button id="unduh-nilai-btn">Unduh Nilai Total (CSV)</button>
+    <div class="scrollable-table" style="max-height: 350px; margin-top:0.5rem;">
+      <table id="table-nilai-total">
+        <thead>
+          <tr><th>Nama Siswa</th><th>Kelas</th><th>Nilai Penugasan</th><th>Nilai Ulangan</th><th>Nilai Total (Rata-rata)</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- Dashboard Siswa -->
+<div id="siswa-dashboard" class="container hidden">
+  <nav>
+    <h1>Dashboard Siswa - Asmin Maulana</h1>
+    <button id="siswa-logout">Keluar</button>
+  </nav>
+  
+  <!-- Profil Siswa -->
+  <section>
+    <h2>Profil Siswa</h2>
+    <img id="siswa-photo-preview" class="foto-profil" src="" alt="Foto Profil Siswa" />
+    <input type="file" id="siswa-photo-input" accept="image/*" />
+    <br />
+    <button id="siswa-photo-save">Simpan Foto Profil</button>
+    <p id="siswa-photo-msg" class="info"></p>
+  </section>
+  
+  <hr />
+  
+  <!-- Penugasan Siswa Upload -->
+  <section>
+    <h2>Penugasan</h2>
+    <div id="penugasan-list-siswa"></div>
+    <div id="upload-tugas-area" class="hidden">
+      <h3>Upload Tugas: <span id="upload-tugas-nama"></span></h3>
+      <input type="file" id="upload-file" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx" capture="environment" />
+      <br />
+      <button id="upload-file-btn">Upload</button>
+      <p id="upload-msg" class="info"></p>
+    </div>
+  </section>
+  
+  <hr />
+  
+  <!-- Ulangan Harian Siswa -->
+  <section>
+    <h2>Ulangan Harian</h2>
+    <form id="ulangan-form"></form>
+    <button id="ulangan-submit-btn" class="hidden">Simpan Jawaban</button>
+    <p id="ulangan-msg" class="info"></p>
+  </section>
+  
+  <hr />
+  
+  <!-- Pengecekan Tugas Belum Lengkap -->
+  <section>
+    <h2>Tugas/Ulangan Belum Lengkap</h2>
+    <ul id="tugas-belum-lengkap"></ul>
+  </section>
+</div>
+
+<script>
+(() => {
+  // ======== STORAGE KEYS ==========
+  const STORAGE = {
+    ADMIN_PHOTO: "admin_photo",
+    SISWA_LIST: "siswa_list",
+    PENUGASAN_LIST: "penugasan_list",
+    PENUGASAN_NILAI: "penugasan_nilai", // {username, tugas, nilai}
+    ULANGAN_SOAL: "ulangan_soal", // list soal
+    ULANGAN_JAWABAN: "ulangan_jawaban", // {username, jawabanArray}
+    SISWA_PHOTO_PREFIX: "siswa_photo_", // + username
+    SISWA_UPLOAD_TUGAS_PREFIX: "upload_tugas_", // + username + "_" + penugasanNama
+  };
+
+  // ======== DATA ========
+  let adminPhoto = null;
+  let siswaList = [];
+  let penugasanList = [];
+  let penugasanNilai = [];
+  let ulanganSoal = [];
+  let ulanganJawaban = [];
+
+  // Sesi login
+  let currentUser = null; // {username, role:"admin"/"siswa", data...}
+
+  // ======== ELEMENTS ==========
+  const loginPage = document.getElementById("login-page");
+  const loginUsernameInput = document.getElementById("login-username");
+  const loginPasswordInput = document.getElementById("login-password");
+  const loginBtn = document.getElementById("btn-login");
+  const loginError = document.getElementById("login-error");
+
+  const adminDashboard = document.getElementById("admin-dashboard");
+  const adminLogoutBtn = document.getElementById("admin-logout");
+  const adminPhotoPreview = document.getElementById("admin-photo-preview");
+  const adminPhotoInput = document.getElementById("admin-photo-input");
+  const adminPhotoSaveBtn = document.getElementById("admin-photo-save");
+  const adminPhotoMsg = document.getElementById("admin-photo-msg");
+
+  const siswaNamaInput = document.getElementById("siswa-nama");
+  const siswaUsernameInput = document.getElementById("siswa-username");
+  const siswaKelasInput = document.getElementById("siswa-kelas");
+  const siswaPasswordInput = document.getElementById("siswa-password");
+  const siswaAddBtn = document.getElementById("siswa-add");
+  const tableSiswaBody = document.querySelector("#table-siswa tbody");
+
+  const penugasanNamaInput = document.getElementById("penugasan-nama");
+  const penugasanAddBtn = document.getElementById("penugasan-add");
+  const tablePenugasanBody = document.querySelector("#table-penugasan tbody");
+
+  const tablePenugasanNilaiBody = document.querySelector("#table-penugasan-nilai tbody");
+
+  const tambahSoalBtn = document.getElementById("tambah-soal-btn");
+  const hapusSoalBtn = document.getElementById("hapus-soal-btn");
+  const simpanSoalBtn = document.getElementById("simpan-soal-btn");
+  const tableUlanganSoalBody = document.querySelector("#table-ulangan-soal tbody");
+
+  const hitungNilaiBtn = document.getElementById("hitung-nilai-btn");
+  const unduhNilaiBtn = document.getElementById("unduh-nilai-btn");
+  const tableNilaiTotalBody = document.querySelector("#table-nilai-total tbody");
+
+  // Siswa
+  const siswaDashboard = document.getElementById("siswa-dashboard");
+  const siswaLogoutBtn = document.getElementById("siswa-logout");
+  const siswaPhotoPreview = document.getElementById("siswa-photo-preview");
+  const siswaPhotoInput = document.getElementById("siswa-photo-input");
+  const siswaPhotoSaveBtn = document.getElementById("siswa-photo-save");
+  const siswaPhotoMsg = document.getElementById("siswa-photo-msg");
+
+  const penugasanListSiswaDiv = document.getElementById("penugasan-list-siswa");
+  const uploadTugasArea = document.getElementById("upload-tugas-area");
+  const uploadTugasNamaSpan = document.getElementById("upload-tugas-nama");
+  const uploadFileInput = document.getElementById("upload-file");
+  const uploadFileBtn = document.getElementById("upload-file-btn");
+  const uploadMsg = document.getElementById("upload-msg");
+
+  const ulanganForm = document.getElementById("ulangan-form");
+  const ulanganSubmitBtn = document.getElementById("ulangan-submit-btn");
+  const ulanganMsg = document.getElementById("ulangan-msg");
+
+  const tugasBelumLengkapList = document.getElementById("tugas-belum-lengkap");
+
+  // ================== FUNGSI UTAMA SIMPAN/LOAD DATA LOCALSTORAGE =====================
+  function loadData() {
+    adminPhoto = localStorage.getItem(STORAGE.ADMIN_PHOTO) || null;
+    siswaList = JSON.parse(localStorage.getItem(STORAGE.SISWA_LIST) || "[]");
+    penugasanList = JSON.parse(localStorage.getItem(STORAGE.PENUGASAN_LIST) || "[]");
+    penugasanNilai = JSON.parse(localStorage.getItem(STORAGE.PENUGASAN_NILAI) || "[]");
+    ulanganSoal = JSON.parse(localStorage.getItem(STORAGE.ULANGAN_SOAL) || "[]");
+    ulanganJawaban = JSON.parse(localStorage.getItem(STORAGE.ULANGAN_JAWABAN) || "[]");
+  }
+  function saveData() {
+    localStorage.setItem(STORAGE.ADMIN_PHOTO, adminPhoto || "");
+    localStorage.setItem(STORAGE.SISWA_LIST, JSON.stringify(siswaList));
+    localStorage.setItem(STORAGE.PENUGASAN_LIST, JSON.stringify(penugasanList));
+    localStorage.setItem(STORAGE.PENUGASAN_NILAI, JSON.stringify(penugasanNilai));
+    localStorage.setItem(STORAGE.ULANGAN_SOAL, JSON.stringify(ulanganSoal));
+    localStorage.setItem(STORAGE.ULANGAN_JAWABAN, JSON.stringify(ulanganJawaban));
+  }
+
+  // Ambil foto profil siswa dari localstorage key khusus
+  function getSiswaPhoto(username) {
+    return localStorage.getItem(STORAGE.SISWA_PHOTO_PREFIX + username);
+  }
+  function setSiswaPhoto(username, dataUrl) {
+    localStorage.setItem(STORAGE.SISWA_PHOTO_PREFIX + username, dataUrl);
+  }
+
+  // Simpan file tugas siswa (hanya simpan metadata dan base64 file utk demo)
+  function setUploadTugas(username, tugasNama, fileData) {
+    localStorage.setItem(STORAGE.SISWA_UPLOAD_TUGAS_PREFIX + username + "_" + tugasNama, fileData);
+  }
+  function getUploadTugas(username, tugasNama) {
+    return localStorage.getItem(STORAGE.SISWA_UPLOAD_TUGAS_PREFIX + username + "_" + tugasNama);
+  }
+
+  // ===================== RENDER UI =====================
+  // Login reset
+  function resetLogin() {
+    loginUsernameInput.value = "";
+    loginPasswordInput.value = "";
+    loginError.textContent = "";
+  }
+
+  // Login page show/hide
+  function showLogin() {
+    loginPage.classList.remove("hidden");
+    adminDashboard.classList.add("hidden");
+    siswaDashboard.classList.add("hidden");
+    resetLogin();
+  }
+
+  // Render foto profil admin di dashboard
+  function renderAdminPhoto() {
+    if (adminPhoto) {
+      adminPhotoPreview.src = adminPhoto;
+    } else {
+      adminPhotoPreview.src = "https://via.placeholder.com/80?text=Admin";
+    }
+    adminPhotoMsg.textContent = "";
+  }
+
+  // Render tabel database siswa
+  function renderSiswaTable() {
+    tableSiswaBody.innerHTML = "";
+    siswaList.forEach(s => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${escapeHtml(s.nama)}</td>
+        <td>${escapeHtml(s.username)}</td>
+        <td>${escapeHtml(s.kelas)}</td>
+        <td>${escapeHtml(s.password)}</td>
+      `;
+      tableSiswaBody.appendChild(tr);
+    });
+  }
+
+  // Render tabel penugasan admin
+  function renderPenugasanTable() {
+    tablePenugasanBody.innerHTML = "";
+    penugasanList.forEach((p, i) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${i+1}</td><td>${escapeHtml(p)}</td>
+      `;
+      tablePenugasanBody.appendChild(tr);
+    });
+  }
+
+  // Render tabel penugasan nilai admin
+  function renderPenugasanNilaiTable() {
+    tablePenugasanNilaiBody.innerHTML = "";
+    penugasanNilai.forEach(n => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${escapeHtml(n.nama)}</td>
+        <td>${escapeHtml(n.kelas)}</td>
+        <td>${escapeHtml(n.tugas)}</td>
+        <td><input type="number" min="0" max="100" data-username="${n.username}" data-tugas="${n.tugas}" class="nilai-input" value="${n.nilai}" /></td>
+      `;
+      tablePenugasanNilaiBody.appendChild(tr);
+    });
+  }
+
+  // Render tabel soal ulangan harian admin
+  function renderUlanganSoalTable() {
+    tableUlanganSoalBody.innerHTML = "";
+    ulanganSoal.forEach((soal, i) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${i+1}</td>
+        <td><input type="text" class="soal-text" data-index="${i}" value="${escapeHtml(soal.soal)}" /></td>
+        <td><input type="text" class="soal-pilihan" data-index="${i}" data-choice="a" value="${escapeHtml(soal.a)}" /></td>
+        <td><input type="text" class="soal-pilihan" data-index="${i}" data-choice="b" value="${escapeHtml(soal.b)}" /></td>
+        <td><input type="text" class="soal-pilihan" data-index="${i}" data-choice="c" value="${escapeHtml(soal.c)}" /></td>
+        <td><input type="text" class="soal-pilihan" data-index="${i}" data-choice="d" value="${escapeHtml(soal.d)}" /></td>
+        <td><input type="text" class="soal-pilihan" data-index="${i}" data-choice="e" value="${escapeHtml(soal.e)}" /></td>
+        <td>
+          <select class="soal-jawaban" data-index="${i}">
+            <option value="a" ${soal.jawaban==="a"?"selected":""}>A</option>
+            <option value="b" ${soal.jawaban==="b"?"selected":""}>B</option>
+            <option value="c" ${soal.jawaban==="c"?"selected":""}>C</option>
+            <option value="d" ${soal.jawaban==="d"?"selected":""}>D</option>
+            <option value="e" ${soal.jawaban==="e"?"selected":""}>E</option>
+          </select>
+        </td>
+        <td><input type="number" min="0" max="100" class="soal-skor" data-index="${i}" value="${soal.skor}" /></td>
+      `;
+      tableUlanganSoalBody.appendChild(tr);
+    });
+  }
+
+  // Render tabel nilai total
+  function renderNilaiTotalTable(nilaiData) {
+    tableNilaiTotalBody.innerHTML = "";
+    nilaiData.forEach(n => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${escapeHtml(n.nama)}</td>
+        <td>${escapeHtml(n.kelas)}</td>
+        <td>${n.nilaiPenugasan != null ? n.nilaiPenugasan : "-"}</td>
+        <td>${n.nilaiUlangan != null ? n.nilaiUlangan : "-"}</td>
+        <td>${n.nilaiTotal != null ? n.nilaiTotal.toFixed(2) : "-"}</td>
+      `;
+      tableNilaiTotalBody.appendChild(tr);
+    });
+  }
+
+  // ==================== ADMIN EVENT HANDLERS ====================
+
+  // Login
+  loginBtn.addEventListener("click", () => {
+    const user = loginUsernameInput.value.trim();
+    const pass = loginPasswordInput.value;
+
+    if(user === "admin" && pass === "123") {
+      currentUser = {username: "admin", role: "admin"};
+      showAdminDashboard();
+      return;
+    }
+    // cek siswa
+    const foundSiswa = siswaList.find(s => s.username === user && s.password === pass);
+    if(foundSiswa){
+      currentUser = { ...foundSiswa, role:"siswa" };
+      showSiswaDashboard();
+      return;
+    }
+
+    loginError.textContent = "Username atau password salah!";
+  });
+
+  // Logout admin
+  adminLogoutBtn.addEventListener("click", () => {
+    currentUser = null;
+    showLogin();
+  });
+  // Logout siswa
+  siswaLogoutBtn.addEventListener("click", () => {
+    currentUser = null;
+    showLogin();
+  });
+
+  // Admin ubah foto profil
+  adminPhotoSaveBtn.addEventListener("click", () => {
+    const file = adminPhotoInput.files[0];
+    if(!file) {
+      adminPhotoMsg.textContent = "Pilih gambar dulu.";
+      adminPhotoMsg.className = "warning";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = e => {
+      adminPhoto = e.target.result;
+      saveData();
+      renderAdminPhoto();
+      adminPhotoMsg.textContent = "Foto profil berhasil disimpan!";
+      adminPhotoMsg.className = "success";
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Tambah data siswa
+  siswaAddBtn.addEventListener("click", () => {
+    const nama = siswaNamaInput.value.trim();
+    const username = siswaUsernameInput.value.trim();
+    const kelas = siswaKelasInput.value.trim();
+    const password = siswaPasswordInput.value;
+
+    if(!nama || !username || !kelas || !password) {
+      alert("Semua kolom harus diisi!");
+      return;
+    }
+    if(siswaList.find(s=>s.username===username)) {
+      alert("Username sudah ada!");
+      return;
+    }
+    siswaList.push({nama, username, kelas, password});
+    saveData();
+    renderSiswaTable();
+
+    // Reset input
+    siswaNamaInput.value = "";
+    siswaUsernameInput.value = "";
+    siswaKelasInput.value = "";
+    siswaPasswordInput.value = "";
+  });
+
+  // Tambah penugasan (max 10)
+  penugasanAddBtn.addEventListener("click", () => {
+    const tugasNama = penugasanNamaInput.value.trim();
+    if(!tugasNama) {
+      alert("Nama penugasan harus diisi!");
+      return;
+    }
+    if(penugasanList.length >= 10){
+      alert("Maksimal 10 penugasan.");
+      return;
+    }
+    if(penugasanList.includes(tugasNama)){
+      alert("Penugasan sudah ada.");
+      return;
+    }
+    penugasanList.push(tugasNama);
+    saveData();
+    renderPenugasanTable();
+    penugasanNamaInput.value = "";
+
+    // Tambahkan ke penugasan nilai jika ada siswa
+    siswaList.forEach(siswa => {
+      if(!penugasanNilai.find(pn => pn.username === siswa.username && pn.tugas === tugasNama)) {
+        penugasanNilai.push({username: siswa.username, nama: siswa.nama, kelas: siswa.kelas, tugas: tugasNama, nilai: 0});
+      }
+    });
+    saveData();
+    renderPenugasanNilaiTable();
+  });
+
+  // Render penugasan nilai
+  renderPenugasanNilaiTable();
+
+  // Edit nilai penugasan input
+  tablePenugasanNilaiBody.addEventListener("input", (e) => {
+    if(e.target.classList.contains("nilai-input")){
+      const username = e.target.dataset.username;
+      const tugas = e.target.dataset.tugas;
+      let nilaiBaru = parseInt(e.target.value);
+      if(isNaN(nilaiBaru) || nilaiBaru < 0) nilaiBaru = 0;
+      if(nilaiBaru > 100) nilaiBaru = 100;
+
+      e.target.value = nilaiBaru;
+
+      const obj = penugasanNilai.find(p => p.username === username && p.tugas === tugas);
+      if(obj){
+        obj.nilai = nilaiBaru;
+        saveData();
+      }
+    }
+  });
+
+  // Tambah soal ulangan harian (max 50)
+  tambahSoalBtn.addEventListener("click", () => {
+    if(ulanganSoal.length >= 50){
+      alert("Maksimal 50 soal.");
+      return;
+    }
+    ulanganSoal.push({soal:"", a:"", b:"", c:"", d:"", e:"", jawaban:"a", skor:1});
+    renderUlanganSoalTable();
+  });
+  // Hapus soal terakhir
+  hapusSoalBtn.addEventListener("click", () => {
+    if(ulanganSoal.length === 0) return;
+    ulanganSoal.pop();
+    renderUlanganSoalTable();
+  });
+  // Simpan soal
+  simpanSoalBtn.addEventListener("click", () => {
+    // ambil semua soal dari input tabel
+    const soalTexts = adminDashboard.querySelectorAll(".soal-text");
+    const pilihanInputs = adminDashboard.querySelectorAll(".soal-pilihan");
+    const jawabanSelects = adminDashboard.querySelectorAll(".soal-jawaban");
+    const skorInputs = adminDashboard.querySelectorAll(".soal-skor");
+
+    soalTexts.forEach((input, i) => {
+      ulanganSoal[i].soal = input.value.trim();
+    });
+    pilihanInputs.forEach(input => {
+      const i = parseInt(input.dataset.index);
+      const ch = input.dataset.choice;
+      ulanganSoal[i][ch] = input.value.trim();
+    });
+    jawabanSelects.forEach(sel => {
+      const i = parseInt(sel.dataset.index);
+      ulanganSoal[i].jawaban = sel.value;
+    });
+    skorInputs.forEach(input => {
+      const i = parseInt(input.dataset.index);
+      let skorVal = parseInt(input.value);
+      if(isNaN(skorVal) || skorVal < 0) skorVal = 1;
+      if(skorVal > 100) skorVal = 100;
+      input.value = skorVal;
+      ulanganSoal[i].skor = skorVal;
+    });
+
+    saveData();
+    alert("Soal berhasil disimpan.");
+  });
+
+  // Hitung nilai total (penugasan + ulangan)
+  hitungNilaiBtn.addEventListener("click", () => {
+    // Per siswa cari nilai penugasan rata-rata
+    const nilaiTotalArray = siswaList.map(s => {
+      const nilaiPenugasanArr = penugasanNilai.filter(pn => pn.username === s.username).map(pn => pn.nilai);
+      const nilaiPenugasanAvg = nilaiPenugasanArr.length ? (nilaiPenugasanArr.reduce((a,b)=>a+b,0)/nilaiPenugasanArr.length) : null;
+
+      // Cari nilai ulangan harian: cek jawaban siswa di ulanganJawaban, koreksi dengan soal
+      const jawabanSiswa = ulanganJawaban.find(uj => uj.username === s.username);
+      let nilaiUlangan = null;
+      if(jawabanSiswa){
+        let totalSkor = 0;
+        let maxSkor = 0;
+        for(let i=0; i<ulanganSoal.length; i++){
+          const soal = ulanganSoal[i];
+          maxSkor += soal.skor;
+          if(jawabanSiswa.jawaban[i] === soal.jawaban) totalSkor += soal.skor;
+        }
+        nilaiUlangan = maxSkor > 0 ? (totalSkor / maxSkor)*100 : null;
+      }
+
+      let nilaiTotal = null;
+      if(nilaiPenugasanAvg !== null && nilaiUlangan !== null) {
+        nilaiTotal = (nilaiPenugasanAvg + nilaiUlangan) / 2;
+      }
+
+      return {
+        nama: s.nama,
+        kelas: s.kelas,
+        nilaiPenugasan: nilaiPenugasanAvg,
+        nilaiUlangan: nilaiUlangan,
+        nilaiTotal: nilaiTotal
+      };
+    });
+
+    renderNilaiTotalTable(nilaiTotalArray);
+  });
+
+  // Unduh nilai total CSV
+  unduhNilaiBtn.addEventListener("click", () => {
+    let csv = "Nama,Kelas,Nilai Penugasan,Nilai Ulangan,Nilai Total\n";
+    for(const tr of tableNilaiTotalBody.querySelectorAll("tr")){
+      const cells = Array.from(tr.children).map(td => td.textContent);
+      csv += cells.join(",") + "\n";
+    }
+    const blob = new Blob([csv], {type: "text/csv"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "nilai_total.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  // ==================== SHOW DASHBOARD ===================
+  function showAdminDashboard() {
+    loginPage.classList.add("hidden");
+    siswaDashboard.classList.add("hidden");
+    adminDashboard.classList.remove("hidden");
+    renderAdminPhoto();
+    renderSiswaTable();
+    renderPenugasanTable();
+    renderPenugasanNilaiTable();
+    renderUlanganSoalTable();
+    tableNilaiTotalBody.innerHTML = "";
+  }
+
+  // ==================== SISWA DASHBOARD ===================
+
+  // Render foto profil siswa
+  function renderSiswaPhoto() {
+    const photo = getSiswaPhoto(currentUser.username);
+    if(photo){
+      siswaPhotoPreview.src = photo;
+    } else {
+      siswaPhotoPreview.src = "https://via.placeholder.com/80?text=Siswa";
+    }
+    siswaPhotoMsg.textContent = "";
+  }
+
+  // Render penugasan list siswa (klik untuk upload)
+  function renderPenugasanListSiswa() {
+    penugasanListSiswaDiv.innerHTML = "";
+    if(penugasanList.length === 0){
+      penugasanListSiswaDiv.textContent = "Belum ada penugasan dari admin.";
+      uploadTugasArea.classList.add("hidden");
+      return;
+    }
+    penugasanList.forEach(tugas => {
+      // Cek apakah sudah upload
+      const uploaded = getUploadTugas(currentUser.username, tugas);
+      const div = document.createElement("div");
+      div.style.marginBottom = "0.5rem";
+      div.innerHTML = `
+        <b>${escapeHtml(tugas)}</b> - 
+        Status: <span style="color:${uploaded ? 'green' : 'red'}">${uploaded ? "Sudah Upload" : "Belum Upload"}</span> 
+        <button class="btn-small upload-tugas-btn" data-tugas="${tugas}">Upload Tugas</button>
+      `;
+      penugasanListSiswaDiv.appendChild(div);
+    });
+    uploadTugasArea.classList.add("hidden");
+  }
+
+  // Event klik tombol upload tugas siswa
+  penugasanListSiswaDiv.addEventListener("click", (e) => {
+    if(e.target.classList.contains("upload-tugas-btn")){
+      const tugas = e.target.dataset.tugas;
+      uploadTugasNamaSpan.textContent = tugas;
+      uploadTugasArea.classList.remove("hidden");
+      uploadMsg.textContent = "";
+      uploadFileInput.value = "";
+    }
+  });
+
+  // Upload file tugas siswa
+  uploadFileBtn.addEventListener("click", () => {
+    const file = uploadFileInput.files[0];
+    if(!file){
+      uploadMsg.textContent = "Pilih file dulu!";
+      uploadMsg.className = "warning";
+      return;
+    }
+    if(file.size > 10*1024*1024) {
+      uploadMsg.textContent = "File terlalu besar, max 10MB.";
+      uploadMsg.className = "warning";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = e => {
+      // Simpan base64 file ke localstorage
+      setUploadTugas(currentUser.username, uploadTugasNamaSpan.textContent, e.target.result);
+      uploadMsg.textContent = "File berhasil diupload!";
+      uploadMsg.className = "success";
+      renderPenugasanListSiswa();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Render ulangan harian siswa form
+  function renderUlanganFormSiswa() {
+    ulanganForm.innerHTML = "";
+    if(ulanganSoal.length === 0){
+      ulanganForm.textContent = "Belum ada soal ulangan dari admin.";
+      ulanganSubmitBtn.classList.add("hidden");
+      return;
+    }
+    // Cek jawaban lama jika ada
+    const jawabanSiswaObj = ulanganJawaban.find(uj => uj.username === currentUser.username);
+    let jawabanSiswaArr = [];
+    if(jawabanSiswaObj) jawabanSiswaArr = jawabanSiswaObj.jawaban;
+
+    ulanganSoal.forEach((soal, i) => {
+      const div = document.createElement("div");
+      div.style.marginBottom = "1rem";
+      let html = `<b>Soal ${i+1}:</b> ${escapeHtml(soal.soal)}<br />`;
+      ["a","b","c","d","e"].forEach(ch => {
+        const id = `soal-${i}-${ch}`;
+        const checked = (jawabanSiswaArr[i] === ch) ? "checked" : "";
+        html += `
+          <input type="radio" id="${id}" name="soal-${i}" value="${ch}" ${checked} />
+          <label for="${id}">${ch.toUpperCase()}. ${escapeHtml(soal[ch])}</label><br />
+        `;
+      });
+      div.innerHTML = html;
+      ulanganForm.appendChild(div);
+    });
+    ulanganSubmitBtn.classList.remove("hidden");
+    ulanganMsg.textContent = "";
+  }
+
+  // Simpan jawaban ulangan harian siswa
+  ulanganSubmitBtn.addEventListener("click", () => {
+    let jawaban = [];
+    for(let i=0; i<ulanganSoal.length; i++){
+      const radios = document.getElementsByName(`soal-${i}`);
+      let val = null;
+      for(const r of radios){
+        if(r.checked) val = r.value;
+      }
+      if(val === null){
+        alert(`Soal nomor ${i+1} belum dijawab!`);
+        return;
+      }
+      jawaban.push(val);
+    }
+    // Simpan ke ulanganJawaban
+    const idx = ulanganJawaban.findIndex(uj => uj.username === currentUser.username);
+    if(idx >=0 ){
+      ulanganJawaban[idx].jawaban = jawaban;
+    } else {
+      ulanganJawaban.push({username: currentUser.username, jawaban});
+    }
+    saveData();
+    ulanganMsg.textContent = "Jawaban berhasil disimpan.";
+    ulanganMsg.className = "success";
+  });
+
+  // Cek tugas/ulangan belum lengkap siswa
+  function renderTugasBelumLengkap() {
+    tugasBelumLengkapList.innerHTML = "";
+    // Cek upload tugas per penugasan
+    const tugasBelum = [];
+    penugasanList.forEach(tugas => {
+      const upload = getUploadTugas(currentUser.username, tugas);
+      if(!upload) tugasBelum.push(`Penugasan "${tugas}" belum diupload.`);
+    });
+    // Cek ulangan harian
+    const uj = ulanganJawaban.find(uj => uj.username === currentUser.username);
+    if(!uj || uj.jawaban.length !== ulanganSoal.length){
+      tugasBelum.push("Ulangan harian belum diselesaikan.");
+    }
+
+    if(tugasBelum.length === 0){
+      tugasBelumLengkapList.innerHTML = "<li>Semua tugas dan ulangan sudah lengkap.</li>";
+    } else {
+      tugasBelum.forEach(t => {
+        const li = document.createElement("li");
+        li.textContent = t;
+        tugasBelumLengkapList.appendChild(li);
+      });
+    }
+  }
+
+  // Ubah foto profil siswa
+  siswaPhotoSaveBtn.addEventListener("click", () => {
+    const file = siswaPhotoInput.files[0];
+    if(!file) {
+      siswaPhotoMsg.textContent = "Pilih gambar dulu.";
+      siswaPhotoMsg.className = "warning";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = e => {
+      setSiswaPhoto(currentUser.username, e.target.result);
+      renderSiswaPhoto();
+      siswaPhotoMsg.textContent = "Foto profil berhasil disimpan!";
+      siswaPhotoMsg.className = "success";
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function showSiswaDashboard() {
+    loginPage.classList.add("hidden");
+    adminDashboard.classList.add("hidden");
+    siswaDashboard.classList.remove("hidden");
+    renderSiswaPhoto();
+    renderPenugasanListSiswa();
+    renderUlanganFormSiswa();
+    renderTugasBelumLengkap();
+  }
+
+  // =================== HELPERS =====================
+  // Escape html supaya aman
+  function escapeHtml(text) {
+    return text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  // =================== INIT ==========================
+  function init() {
+    loadData();
+    showLogin();
+  }
+
+  init();
+
+})();
+</script>
+
+</body>
+</html>
